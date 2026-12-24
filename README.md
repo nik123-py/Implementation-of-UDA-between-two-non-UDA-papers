@@ -59,7 +59,18 @@ A domain classifier tries to tell source features from target features. It is co
 | `03_step_b_detector.ipynb` | Step B: DANN and two-level DANN inside the detector | Kaggle T4 x2 |
 | `04_results.ipynb` | builds every table and figure from the saved runs; saved **with its output** | laptop |
 
-Notebooks 01 to 03 are stored without output. Their Kaggle results are in `results/runs/<run name>/`: `config.yaml` (settings), `log.csv` (every training step), `results.json` (scores) and `curves.png`.
+`notebooks/executed/` holds the notebooks as they ran on Kaggle, with their logs, checks and scores. Pictures that show dataset photos are removed. The clean notebooks 01 to 03 have no output. The result files of every run are in `results/runs/<run name>/`: `config.yaml` (settings), `log.csv` (every training step), `results.json` (scores) and `curves.png`.
+
+| Executed notebook | What it ran |
+|---|---|
+| `01_dann_digits_seed0.ipynb` | digits, seed 0 |
+| `01_dann_digits_seeds1-2.ipynb` | digits, seeds 1 and 2 |
+| `02_step_a_3000.ipynb` | all 12 Step A runs |
+| `03_step_b_sourceonly_seed0.ipynb` | Step B, source-only, seed 0 |
+| `03_step_b_dann_seed0.ipynb` | Step B, DANN, seed 0 |
+| `03_step_b_seed1.ipynb` | Step B, source-only and DANN, seed 1 |
+| `03_step_b_seed2.ipynb` | Step B, source-only and DANN, seed 2 |
+| `03_step_b_dann2.ipynb` | Step B, two-level DANN, seeds 0 to 2 |
 
 References to 'project rules' or 'plan' in the notebooks and tables point to internal notes (rules and settings fixed before the runs), which are not included.
 
