@@ -1,0 +1,74 @@
+# DANN between two non-UDA text detection datasets: EFNAST and POAST
+
+Domain-Adversarial Training of Neural Networks (DANN) implemented between the datasets of two papers that do not use domain adaptation, in both directions. Research internship work by Nikhilesh Sharma under Dr. Tanima Dutta, IIT (BHU) Varanasi. Datasets and detector code by Dr. Aishwarya Soni.
+
+- **EFNAST**: scene text that is faint because of fog, rain, blur or low light (SESANet paper).
+- **POAST**: roadside text that is partly hidden (amodal text detection).
+
+For each direction we train on labelled source photos and unlabelled target photos, and report **source-only** (no adaptation), **DANN**, and an **oracle** trained on the target's own labels.
+
+## Results
+
+Scores on the target test photos, mean ± standard deviation of 3 seeds.
+
+| Experiment | Direction | Source-only | DANN | Oracle | Gap covered |
+|---|---|---|---|---|---|
+| Digits, accuracy (%) | MNIST → SVHN | 32.4 ± 0.9 | **44.3 ± 1.8** | 91.3 ± 0.1 | 20.3% |
+| | SVHN → MNIST | 73.5 ± 2.0 | **82.2 ± 0.8** | 99.0 ± 0.1 | 34.4% |
+| Text patches, balanced accuracy (%) | EFNAST → POAST | 93.4 ± 0.8 | **95.3 ± 0.3** | 97.8 ± 0.0 | 42.6% |
+| | POAST → EFNAST | 89.2 ± 0.1 | **91.6 ± 0.6** | 96.7 ± 0.1 | 32.1% |
+| Full detector, F at IoU 0.5 (%) | EFNAST → POAST | 23.6 ± 0.5 | 23.3 ± 1.0 | 35.4 ± 0.7 | -2.6% |
+| | POAST → EFNAST | 16.1 ± 0.6 | **18.3 ± 1.5** | 40.6 ± 0.6 | 8.8% |
+
+Gap covered = (DANN - source-only) / (oracle - source-only).
+
+![Main results](results/figures/main_results.png)
+
+- On text patches DANN improves both directions.
+- In the full detector DANN improves POAST → EFNAST in all 3 seeds. The gain comes from fewer wrong boxes, not from more words found. EFNAST → POAST shows no clear effect.
+- A variant with a second domain classifier on an earlier layer (two-level DANN) was not better (23.1 ± 0.4 and 18.1 ± 0.9).
+
+![Boxes drawn](results/figures/box_counts.png)
+
+### Training curves
+Full detector: source validation F, domain loss and domain accuracy (blue: source-only, orange: DANN).
+![Full detector curves](results/figures/step_b_curves.png)
+
+Text patches: training curves and t-SNE of the features.
+![Patch curves](results/figures/step_a_curves.png)
+![Patch t-SNE](results/figures/step_a_tsne.png)
+
+Digits and two-level DANN:
+![Digits curves](results/figures/digits_curves.png)
+![Two-level DANN curves](results/figures/step_b_dann2_curves.png)
+
+## Method
+
+A domain classifier tries to tell source features from target features. It is connected through a gradient reversal layer, which does nothing in the forward pass and multiplies the gradient by -λ in the backward pass.
+
+- Total loss: `L = L_text + 0.1 * L_domain`, with `λ(p) = 2 / (1 + exp(-10 p)) - 1` over the training progress p.
+- In the full detector the domain classifier reads the map after cross-attention (256 × 40 × 40).
+- Source-only uses the same code with λ = 0.
+
+## Notebooks
+
+| Notebook | What it does | Where it ran |
+|---|---|---|
+| `01_dann_digits.ipynb` | DANN on MNIST and SVHN, a check on a known pair | Kaggle T4 |
+| `02_step_a_patches.ipynb` | Step A: text patches of EFNAST and POAST | Kaggle T4 |
+| `03_step_b_detector.ipynb` | Step B: DANN and two-level DANN inside the detector | Kaggle T4 x2 |
+| `04_results.ipynb` | builds every table and figure from the saved runs; saved **with its output** | laptop |
+
+Notebooks 01 to 03 are stored without output. Their Kaggle results are in `results/runs/<run name>/`: `config.yaml` (settings), `log.csv` (every training step), `results.json` (scores) and `curves.png`.
+
+References to 'project rules' or 'plan' in the notebooks and tables point to internal notes (rules and settings fixed before the runs), which are not included.
+
+## Limitations
+
+- Three seeds show whether an effect repeats, but are too few for a strong statistical claim.
+- For text patches, the target's word positions were used to cut the patches, so it is a controlled test and not a fully unsupervised result.
+- Detector scores are per word after resizing to 640 × 640 and cannot be compared with pixel-level scores.
+
+## Data and credits
+
+The datasets are not included here; ask the authors for access. Detector: [AmodalTextDetection](https://github.com/STL1-coder/AmodalTextDetection) (commit 4bc2d27), not copied into this repository. Method: Y. Ganin et al., *Domain-Adversarial Training of Neural Networks*, JMLR 2016. Reference implementation: [reshalfahsi/domain-adaptation](https://github.com/reshalfahsi/domain-adaptation).

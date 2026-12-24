@@ -1,0 +1,552 @@
+{
+ "run": "stepa_poast2efnast_sourceonly_seed1",
+ "smoke": false,
+ "source": "poast",
+ "target": "efnast",
+ "method": "sourceonly",
+ "seed": 1,
+ "source_val_balanced_accuracy": 0.9785276073619632,
+ "steps_done": 3000,
+ "steps_per_second": 7.92695488854969,
+ "test_patches_scored": "all",
+ "notebook_version": 1,
+ "test": {
+  "efnast": {
+   "balanced_accuracy": 0.890275952693824,
+   "text_recall": 0.8370565045992115,
+   "background_recall": 0.9434954007884363,
+   "text_recall_with_block": null,
+   "text_recall_without_block": 0.8370565045992115,
+   "text_patches_with_block": 0,
+   "patches_scored": 3044,
+   "per_subset": {
+    "Extra": 0.9333333333333333,
+    "Fog": 0.8235294117647058,
+    "NAST1": 0.9829545454545454,
+    "NAST2": 0.9665354330708662,
+    "NAST3": 0.9856046065259116,
+    "Other": 0.9166666666666667,
+    "Rain": 0.709375
+   }
+  },
+  "poast": {
+   "balanced_accuracy": 0.9778110196958365,
+   "text_recall": 0.9778110196958365,
+   "background_recall": 0.9778110196958365,
+   "text_recall_with_block": 0.9961744452945677,
+   "text_recall_without_block": 0.9689349112426036,
+   "text_patches_with_block": 1307,
+   "patches_scored": 8022,
+   "per_subset": {
+    "set1_own": 0.9655370476737508,
+    "set2_mlt": 0.9861386138613861,
+    "set3_totaltext": 0.9894039735099338
+   }
+  }
+ },
+ "shortcut_test": {
+  "efnast": {
+   "background_patches": 1522,
+   "called_text_before": 86,
+   "called_text_after": 340,
+   "flips_background_to_text": 266,
+   "flip_rate": 0.18523676880222842
+  },
+  "poast": {
+   "background_patches": 4011,
+   "called_text_before": 89,
+   "called_text_after": 549,
+   "flips_background_to_text": 470,
+   "flip_rate": 0.1198368179500255
+  }
+ },
+ "proxy_a_distance": 0.6640000343322754,
+ "pad_error": 0.33399999141693115,
+ "mistakes": {
+  "efnast": [
+   {
+    "file": "images/test/Fog_img_795.jpg",
+    "subset": "Fog",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      572.0,
+      358.3999938964844
+     ],
+     [
+      618.2999877929688,
+      353.20001220703125
+     ],
+     [
+      620.0,
+      368.6000061035156
+     ],
+     [
+      573.7000122070312,
+      373.79998779296875
+     ]
+    ]
+   },
+   {
+    "file": "images/test/Fog_img_934.jpg",
+    "subset": "Fog",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      675.7999877929688,
+      275.79998779296875
+     ],
+     [
+      716.7000122070312,
+      256.6000061035156
+     ],
+     [
+      723.2000122070312,
+      270.20001220703125
+     ],
+     [
+      682.2999877929688,
+      289.3999938964844
+     ]
+    ]
+   },
+   {
+    "file": "images/test/NAST2_IMG_2085.JPG",
+    "subset": "NAST2",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      442.79998779296875,
+      428.70001220703125
+     ],
+     [
+      550.5999755859375,
+      397.0
+     ],
+     [
+      561.2000122070312,
+      432.8999938964844
+     ],
+     [
+      453.3999938964844,
+      464.6000061035156
+     ]
+    ]
+   },
+   {
+    "file": "images/test/Fog_img_884.jpg",
+    "subset": "Fog",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      770.7999877929688,
+      131.89999389648438
+     ],
+     [
+      828.5,
+      133.89999389648438
+     ],
+     [
+      827.7999877929688,
+      153.10000610351562
+     ],
+     [
+      770.0999755859375,
+      151.10000610351562
+     ]
+    ]
+   },
+   {
+    "file": "images/test/NAST3_img_317.jpg",
+    "subset": "NAST3",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      109.19999694824219,
+      153.0
+     ],
+     [
+      110.0999984741211,
+      228.6999969482422
+     ],
+     [
+      84.80000305175781,
+      229.0
+     ],
+     [
+      83.9000015258789,
+      153.3000030517578
+     ]
+    ]
+   },
+   {
+    "file": "images/test/Fog_img_847.jpg",
+    "subset": "Fog",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      459.0,
+      86.9000015258789
+     ],
+     [
+      498.6000061035156,
+      85.9000015258789
+     ],
+     [
+      499.0,
+      99.0999984741211
+     ],
+     [
+      459.3999938964844,
+      100.0999984741211
+     ]
+    ]
+   },
+   {
+    "file": "images/test/Fog_img_993.jpg",
+    "subset": "Fog",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      950.7999877929688,
+      376.5
+     ],
+     [
+      1007.4000244140625,
+      380.29998779296875
+     ],
+     [
+      1006.2000122070312,
+      399.20001220703125
+     ],
+     [
+      949.5,
+      395.3999938964844
+     ]
+    ]
+   },
+   {
+    "file": "images/test/Rain_img_104.jpg",
+    "subset": "Rain",
+    "true": "background",
+    "probability_text": 1.0,
+    "window_corners": [
+     [
+      322.5,
+      431.79998779296875
+     ],
+     [
+      468.0,
+      340.5
+     ],
+     [
+      498.3999938964844,
+      389.0
+     ],
+     [
+      352.8999938964844,
+      480.29998779296875
+     ]
+    ]
+   },
+   {
+    "file": "images/test/Fog_img_932.jpg",
+    "subset": "Fog",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      0.0,
+      146.10000610351562
+     ],
+     [
+      69.80000305175781,
+      133.60000610351562
+     ],
+     [
+      73.9000015258789,
+      156.89999389648438
+     ],
+     [
+      4.199999809265137,
+      169.39999389648438
+     ]
+    ]
+   },
+   {
+    "file": "images/test/Fog_img_984.jpg",
+    "subset": "Fog",
+    "true": "background",
+    "probability_text": 1.0,
+    "window_corners": [
+     [
+      300.5,
+      330.0
+     ],
+     [
+      397.29998779296875,
+      327.6000061035156
+     ],
+     [
+      398.1000061035156,
+      359.8999938964844
+     ],
+     [
+      301.29998779296875,
+      362.29998779296875
+     ]
+    ]
+   }
+  ],
+  "poast": [
+   {
+    "file": "images/test/img_72.jpg",
+    "subset": "set1_own",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      447.3999938964844,
+      376.8999938964844
+     ],
+     [
+      478.20001220703125,
+      291.20001220703125
+     ],
+     [
+      506.70001220703125,
+      301.5
+     ],
+     [
+      476.0,
+      387.1000061035156
+     ]
+    ]
+   },
+   {
+    "file": "images/test/img_119.jpg",
+    "subset": "set1_own",
+    "true": "background",
+    "probability_text": 1.0,
+    "window_corners": [
+     [
+      155.10000610351562,
+      393.20001220703125
+     ],
+     [
+      297.29998779296875,
+      393.20001220703125
+     ],
+     [
+      297.29998779296875,
+      440.6000061035156
+     ],
+     [
+      155.10000610351562,
+      440.6000061035156
+     ]
+    ]
+   },
+   {
+    "file": "images/test/img_64.jpg",
+    "subset": "set1_own",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      255.6999969482422,
+      403.79998779296875
+     ],
+     [
+      336.79998779296875,
+      404.70001220703125
+     ],
+     [
+      336.5,
+      431.70001220703125
+     ],
+     [
+      255.39999389648438,
+      430.8999938964844
+     ]
+    ]
+   },
+   {
+    "file": "images/test/img_206.jpg",
+    "subset": "set2_mlt",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      919.7999877929688,
+      602.5999755859375
+     ],
+     [
+      1271.9000244140625,
+      581.4000244140625
+     ],
+     [
+      1279.0,
+      698.7999877929688
+     ],
+     [
+      926.7999877929688,
+      720.0
+     ]
+    ]
+   },
+   {
+    "file": "images/test/img_64.jpg",
+    "subset": "set1_own",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      277.79998779296875,
+      430.70001220703125
+     ],
+     [
+      337.3999938964844,
+      431.6000061035156
+     ],
+     [
+      337.1000061035156,
+      451.5
+     ],
+     [
+      277.5,
+      450.6000061035156
+     ]
+    ]
+   },
+   {
+    "file": "images/test/img_25.jpg",
+    "subset": "set1_own",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      252.8000030517578,
+      427.1000061035156
+     ],
+     [
+      252.8000030517578,
+      455.8999938964844
+     ],
+     [
+      243.1999969482422,
+      455.8999938964844
+     ],
+     [
+      243.1999969482422,
+      427.1000061035156
+     ]
+    ]
+   },
+   {
+    "file": "images/test/img_265.jpg",
+    "subset": "set3_totaltext",
+    "true": "background",
+    "probability_text": 1.0,
+    "window_corners": [
+     [
+      26.399999618530273,
+      573.2000122070312
+     ],
+     [
+      105.5999984741211,
+      573.2000122070312
+     ],
+     [
+      105.5999984741211,
+      599.5999755859375
+     ],
+     [
+      26.399999618530273,
+      599.5999755859375
+     ]
+    ]
+   },
+   {
+    "file": "images/test/img_182.jpg",
+    "subset": "set2_mlt",
+    "true": "background",
+    "probability_text": 1.0,
+    "window_corners": [
+     [
+      97.80000305175781,
+      658.0
+     ],
+     [
+      663.2999877929688,
+      431.1000061035156
+     ],
+     [
+      738.9000244140625,
+      619.5999755859375
+     ],
+     [
+      173.5,
+      846.4000244140625
+     ]
+    ]
+   },
+   {
+    "file": "images/test/img_8.jpg",
+    "subset": "set1_own",
+    "true": "background",
+    "probability_text": 1.0,
+    "window_corners": [
+     [
+      384.79998779296875,
+      147.8000030517578
+     ],
+     [
+      420.79998779296875,
+      147.8000030517578
+     ],
+     [
+      420.79998779296875,
+      159.8000030517578
+     ],
+     [
+      384.79998779296875,
+      159.8000030517578
+     ]
+    ]
+   },
+   {
+    "file": "images/test/img_155.jpg",
+    "subset": "set2_mlt",
+    "true": "text",
+    "probability_text": 0.0,
+    "window_corners": [
+     [
+      1190.0,
+      346.29998779296875
+     ],
+     [
+      1279.0,
+      346.29998779296875
+     ],
+     [
+      1279.0,
+      376.0
+     ],
+     [
+      1190.0,
+      376.0
+     ]
+    ]
+   }
+  ]
+ },
+ "finished": "2026-12-17T08:26:50"
+}

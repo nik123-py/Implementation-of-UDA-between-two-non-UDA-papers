@@ -1,0 +1,22 @@
+# Local environment for 5_Implementation (Python 3.12.13, made with uv).
+# M0 needs no PyTorch. PyTorch is added in M1, after Nik agrees to the download.
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+matplotlib==3.11.2
+pyyaml==6.0.5
+ipykernel==7.4.0
+nbconvert==7.18.0
+nbformat==5.11.1
+notebook==7.7.0
+# Added in M1 (CUDA 13.2 builds, installed with: uv pip install --torch-backend=auto torch torchvision scipy)
+torch==2.15.0
+torchvision==0.29.2
+scipy==1.18.1
+# Added in M2 (t-SNE in 04_results)
+scikit-learn==1.10.0
+# Added in M3 (Step B: the ViT in Dr. Soni's detector; installed with: uv pip install timm, which did not change torch)
+timm==1.0.32
+huggingface-hub==2.7.0
+safetensors==0.8.0
+# Used directly by notebook 03 version 3 (memory check of the training processes); already installed with ipykernel
+psutil==7.2.2

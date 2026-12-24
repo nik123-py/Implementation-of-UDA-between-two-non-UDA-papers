@@ -1,0 +1,3 @@
+direction,source-only,DANN,oracle,gap covered,A-distance source-only,A-distance DANN,source-only seeds,DANN seeds,oracle seeds
+MNIST to SVHN,32.4 ± 0.9,44.3 ± 1.8,91.3 ± 0.1,20.3%,1.85 ± 0.06,1.22 ± 0.06,3,3,3
+SVHN to MNIST,73.5 ± 2.0,82.2 ± 0.8,99.0 ± 0.1,34.4%,1.62 ± 0.15,0.63 ± 0.13,3,3,3

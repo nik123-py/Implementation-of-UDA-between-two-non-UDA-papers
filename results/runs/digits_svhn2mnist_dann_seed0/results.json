@@ -1,0 +1,20 @@
+{
+ "run": "digits_svhn2mnist_dann_seed0",
+ "smoke": false,
+ "source": "svhn",
+ "target": "mnist",
+ "method": "dann",
+ "seed": 0,
+ "accuracy": {
+  "source_val": 0.9149488054607509,
+  "mnist_test": 0.8311,
+  "svhn_test": 0.9114551321450522
+ },
+ "proxy_a_distance": 0.6239999532699585,
+ "pad_error": 0.3440000116825104,
+ "steps_done": 10000,
+ "steps_per_second": 27.472219897721683,
+ "test_images_scored": "all",
+ "notebook_version": 1,
+ "finished": "2026-12-16T09:09:46"
+}

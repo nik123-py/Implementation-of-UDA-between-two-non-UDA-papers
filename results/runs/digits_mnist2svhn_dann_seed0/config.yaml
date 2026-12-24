@@ -1,0 +1,32 @@
+run: digits_mnist2svhn_dann_seed0
+source: mnist
+target: svhn
+method: dann
+seed: 0
+smoke: false
+notebook: 01_dann_digits
+notebook_version: 1
+place: kaggle
+settings:
+  STEPS: 10000
+  BATCH: 64
+  LR0: 0.01
+  BACKBONE_LR_FACTOR: 0.1
+  MOMENTUM: 0.9
+  WEIGHT_DECAY: 0.0
+  GAMMA: 10.0
+  LAMBDA_MAX: 1.0
+  IMG_SIZE: 32
+  BACKBONE_WEIGHTS: IMAGENET1K_V2
+  DROPOUT: 0.4
+  VAL_FRACTION: 0.1
+  EVAL_EVERY: 1000
+  N_FEATURES: 500
+  EVAL_LIMIT: null
+versions:
+  python: 3.13.16
+  torch: 2.11.0+cu130
+  torchvision: 0.26.0+cu130
+  numpy: 2.1.3
+  cuda: '13.0'
+  gpu: Tesla T4

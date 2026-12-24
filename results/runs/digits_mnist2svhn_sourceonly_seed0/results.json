@@ -1,0 +1,20 @@
+{
+ "run": "digits_mnist2svhn_sourceonly_seed0",
+ "smoke": false,
+ "source": "mnist",
+ "target": "svhn",
+ "method": "sourceonly",
+ "seed": 0,
+ "accuracy": {
+  "source_val": 0.9893333333333333,
+  "mnist_test": 0.9903,
+  "svhn_test": 0.3150737553779963
+ },
+ "proxy_a_distance": 1.7919999957084656,
+ "pad_error": 0.052000001072883606,
+ "steps_done": 10000,
+ "steps_per_second": 27.5340162217116,
+ "test_images_scored": "all",
+ "notebook_version": 1,
+ "finished": "2026-12-16T08:51:23"
+}

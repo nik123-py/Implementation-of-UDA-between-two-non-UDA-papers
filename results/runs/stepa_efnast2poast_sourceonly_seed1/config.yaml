@@ -1,0 +1,50 @@
+run: stepa_efnast2poast_sourceonly_seed1
+source: efnast
+target: poast
+method: sourceonly
+seed: 1
+smoke: false
+notebook: 02_step_a_patches
+notebook_version: 1
+place: kaggle
+settings:
+  STEPS: 3000
+  EVAL_EVERY: 500
+  BATCH: 64
+  LR0: 0.01
+  BACKBONE_LR_FACTOR: 0.1
+  MOMENTUM: 0.9
+  WEIGHT_DECAY: 0.0
+  GAMMA: 10.0
+  LAMBDA_MAX: 1.0
+  BACKBONE_WEIGHTS: IMAGENET1K_V2
+  DROPOUT: 0.4
+  N_CLASSES: 2
+  PATCH_H: 64
+  PATCH_W: 192
+  MARGIN: 0.1
+  TALL: 1.5
+  MIN_TEXT_H: 8
+  BG_TRIES: 50
+  VAL_FRACTION: 0.1
+  N_FEATURES: 500
+  N_MISTAKES: 10
+  BLOCK_MIN_FRAC: 0.01
+  EVAL_LIMIT: null
+  BLOCK:
+    TOL_Y: 4.0
+    TOL_C: 6.0
+    MIN_AREA: 100
+    MIN_FILL: 0.8
+    MAX_STD: 3.0
+    MAX_FRAC: 0.25
+    EDGE: 15.0
+    RING: 2
+versions:
+  python: 3.13.16
+  torch: 2.11.0+cu130
+  torchvision: 0.26.0+cu130
+  numpy: 2.1.3
+  opencv: 4.14.0
+  cuda: '13.0'
+  gpu: Tesla T4
