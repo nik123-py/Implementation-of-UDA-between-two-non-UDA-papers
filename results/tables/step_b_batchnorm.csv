@@ -1,0 +1,13 @@
+trained_on,method,seed,photos,loss_training_mode,loss_evaluation_mode,difference
+efnast,sourceonly,0,94,0.0973,0.0971,-0.0002
+efnast,sourceonly,1,94,0.0935,0.0947,0.0012
+efnast,sourceonly,2,94,0.0983,0.0995,0.0012
+efnast,dann,0,94,0.1053,0.105,-0.0002
+efnast,dann,1,94,0.1076,0.1089,0.0013
+efnast,dann,2,94,0.1049,0.1059,0.001
+poast,sourceonly,0,94,0.105,0.1047,-0.0003
+poast,sourceonly,1,94,0.1076,0.1067,-0.0009
+poast,sourceonly,2,94,0.1071,0.106,-0.0012
+poast,dann,0,94,0.108,0.108,-0.0
+poast,dann,1,94,0.1119,0.1111,-0.0008
+poast,dann,2,94,0.1108,0.1097,-0.0011

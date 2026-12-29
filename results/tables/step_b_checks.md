@@ -1,5 +1,7 @@
 # Step B: training checks (source data only)
 
+**Note (29 Dec 2026):** the "levelled off" column looks only at the middle of training (best F at 40-50% of the steps against best F at 10-30%) and is no longer used. In the last 40% of the steps (the five validation rounds from 60% to 100%), validation F moves by only 0.6 to 2.8 points in all 12 runs.
+
 | run | steps | final val F | best val F | train F | text loss first 10% | text loss last 10% | learned | gain at 40-50% | levelled off | domain loss last 10% | domain accuracy last 10% |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | stepb_efnast2poast_dann_seed0 | 21300 | 43.7 | 44.0 | 57.7 | 0.666 | 0.109 | True | -1.9 | True | 1.383 | 0.532 |

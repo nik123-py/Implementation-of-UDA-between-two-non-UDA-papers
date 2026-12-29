@@ -30,6 +30,21 @@ Gap covered = (DANN - source-only) / (oracle - source-only).
 
 ![Boxes drawn](results/figures/box_counts.png)
 
+### Check with another pixel threshold
+
+A pixel counts as text if its probability is above a threshold. All results above use 0.5, and **0.5 stays the main result**. As a check, notebook 06 tried 0.5, 0.6, 0.7, 0.8 and 0.9 on source validation photos only. The rule, fixed before the run, chose 0.9 for both training datasets. The target test photos were then scored once with it. F at IoU 0.5 (%), mean ± standard deviation of 3 seeds:
+
+| Direction | Threshold | Source-only | DANN | Oracle |
+|---|---|---|---|---|
+| EFNAST → POAST | 0.5 (main result) | 23.6 ± 0.5 | 23.3 ± 1.0 | 35.4 ± 0.7 |
+| EFNAST → POAST | 0.9 | 21.9 ± 0.6 | 22.2 ± 1.1 | 40.0 ± 0.4 |
+| POAST → EFNAST | 0.5 (main result) | 16.1 ± 0.6 | 18.3 ± 1.5 | 40.6 ± 0.6 |
+| POAST → EFNAST | 0.9 | 17.6 ± 1.3 | 19.1 ± 1.5 | 42.9 ± 0.7 |
+
+The picture stays the same: POAST → EFNAST is higher with DANN in all 3 seeds, EFNAST → POAST shows no clear effect. Precision, recall and IoU 0.7 are in [step_b_test_chosen_threshold.md](results/tables/step_b_test_chosen_threshold.md).
+
+The stored BatchNorm averages are not a problem: on the same source training photos, the text loss in evaluation mode differs from the loss in training mode by at most 1.3% in all 12 runs ([step_b_batchnorm.md](results/tables/step_b_batchnorm.md)). The source validation scores for all five thresholds are in [step_b_thresholds.md](results/tables/step_b_thresholds.md).
+
 ### Training curves
 Full detector: source validation F, domain loss and domain accuracy (blue: source-only, orange: DANN).
 ![Full detector curves](results/figures/step_b_curves.png)
@@ -50,6 +65,18 @@ A domain classifier tries to tell source features from target features. It is co
 - In the full detector the domain classifier reads the map after cross-attention (256 × 40 × 40).
 - Source-only uses the same code with λ = 0.
 
+### System architecture
+
+![System architecture](docs/architecture.png)
+
+Source photos go through the whole detector. Target photos stop at the fused map, so they reach only the domain classifier and never touch the BatchNorm averages of the FPN and the head.
+
+### Data flow
+
+![Data flow](docs/dataflow.png)
+
+Target training photos enter training as images only. The target test labels are used only for the final score.
+
 ## Notebooks
 
 | Notebook | What it does | Where it ran |
@@ -58,8 +85,9 @@ A domain classifier tries to tell source features from target features. It is co
 | `02_step_a_patches.ipynb` | Step A: text patches of EFNAST and POAST | Kaggle T4 |
 | `03_step_b_detector.ipynb` | Step B: DANN and two-level DANN inside the detector | Kaggle T4 x2 |
 | `04_results.ipynb` | builds every table and figure from the saved runs; saved **with its output** | laptop |
+| `06_check_detector.ipynb` | check of the 12 finished detectors, no training: BatchNorm, pixel threshold, missed words | Kaggle T4 |
 
-`notebooks/executed/` holds the notebooks as they ran on Kaggle, with their logs, checks and scores. Pictures that show dataset photos are removed. The clean notebooks 01 to 03 have no output. The result files of every run are in `results/runs/<run name>/`: `config.yaml` (settings), `log.csv` (every training step), `results.json` (scores) and `curves.png`.
+`notebooks/executed/` holds the notebooks as they ran on Kaggle, with their logs, checks and scores. Pictures that show dataset photos are removed. The clean notebooks 01 to 03 and 06 have no output. The result files of every run are in `results/runs/<run name>/`: `config.yaml` (settings), `log.csv` (every training step), `results.json` (scores) and `curves.png`.
 
 | Executed notebook | What it ran |
 |---|---|
