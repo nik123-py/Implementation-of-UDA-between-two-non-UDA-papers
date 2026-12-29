@@ -65,17 +65,40 @@ A domain classifier tries to tell source features from target features. It is co
 - In the full detector the domain classifier reads the map after cross-attention (256 × 40 × 40).
 - Source-only uses the same code with λ = 0.
 
-### System architecture
+We ran two different DANN experiments in the full detector. Photos, split, steps (21,300), seeds (0, 1, 2) and scoring are the same in both.
 
-![System architecture](docs/architecture.png)
+| | Normal DANN | Two-level DANN |
+|---|---|---|
+| Role | main experiment | second experiment |
+| Name in the runs | `dann` | `dann2` |
+| Domain classifiers | 1: fused map (256 × 40 × 40) | 2: fused map and ResNet `layer2` (128 × 80 × 80) |
+| Loss | `L_text + 0.1 * L_domain` | `L_text + 0.1 * L_domain1 + 0.1 * L_domain2` |
+| F at IoU 0.5, EFNAST → POAST | 23.3 ± 1.0 | 23.1 ± 0.4 |
+| F at IoU 0.5, POAST → EFNAST | 18.3 ± 1.5 | 18.1 ± 0.9 |
 
-Source photos go through the whole detector. Target photos stop at the fused map, so they reach only the domain classifier and never touch the BatchNorm averages of the FPN and the head.
+In both, target photos stop before the FPN and the head, so they never touch the BatchNorm averages there. Target training photos are used as images only, and the target test labels only for the final score.
 
-### Data flow
+### Experiment 1: normal DANN
 
-![Data flow](docs/dataflow.png)
+System architecture:
 
-Target training photos enter training as images only. The target test labels are used only for the final score.
+![System architecture of normal DANN](docs/architecture_dann.png)
+
+Data flow:
+
+![Data flow of normal DANN](docs/dataflow_dann.png)
+
+### Experiment 2: two-level DANN
+
+System architecture (the added branch is in the dashed frame):
+
+![System architecture of two-level DANN](docs/architecture_dann2.png)
+
+Data flow:
+
+![Data flow of two-level DANN](docs/dataflow_dann2.png)
+
+Two-level DANN was higher than normal DANN in only 1 of 3 seeds in each direction, so it does not count as better. Details: [step_b_dann2.md](results/tables/step_b_dann2.md).
 
 ## Notebooks
 
